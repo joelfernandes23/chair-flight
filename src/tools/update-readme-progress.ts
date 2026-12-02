@@ -91,8 +91,6 @@ const formatRow = (row: string[]) =>
 const report = [
   "<!-- bank-progress:start -->",
   "",
-  `**${number.format(totals.explained)} of ${number.format(totals.questions)} questions have explanations.**`,
-  "",
   formatRow(header),
   formatRow(widths.map((width) => "-".repeat(width))),
   ...rows.map(formatRow),

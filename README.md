@@ -1,14 +1,11 @@
 # Chair Flight
 
-Chair Flight is an aviation question bank for ATPL, PPL, Boeing 737 and Airbus
-A320 study. Students, instructors and pilots maintain the questions and their
-explanations.
+Chair Flight is a community driven aviation question bank built by students for
+students.
 
 ## Question-bank progress
 
 <!-- bank-progress:start -->
-
-**2,689 of 8,596 questions have explanations.**
 
 | Bank  | Questions | Templates | Template explanations | Annexes | Questions explained |
 | ----- | --------- | --------- | --------------------- | ------- | ------------------- |
