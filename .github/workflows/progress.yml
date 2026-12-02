@@ -1,0 +1,62 @@
+name: Question-bank progress
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-question-bank-progress
+  cancel-in-progress: false
+
+jobs:
+  progress:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Preserve snapshots from the pending progress PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pending=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:automation/question-bank-progress" --jq '.[0].number // empty')
+          if [ -n "$pending" ]; then
+            git fetch --depth=1 origin "refs/pull/$pending/head"
+            git show FETCH_HEAD:README.md > "$RUNNER_TEMP/previous-progress.md"
+            echo "PROGRESS_PREVIOUS_README=$RUNNER_TEMP/previous-progress.md" >> "$GITHUB_ENV"
+          fi
+      - run: pnpm progress
+      - run: pnpm progress:check
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
+        with:
+          base: main
+          branch: automation/question-bank-progress
+          delete-branch: true
+          add-paths: README.md
+          commit-message: 'docs: refresh question-bank progress'
+          title: Refresh question-bank progress
+          body: |
+            ## WHAT
+
+            Refresh the question-bank figures and coverage chart.
+
+            ## WHY
+
+            The compiled content has changed since the last published report.
+
+            ## HOW
+
+            Count the current banks and regenerate the progress section in the README.

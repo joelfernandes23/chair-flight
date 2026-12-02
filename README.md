@@ -1,8 +1,8 @@
 # Chair Flight
 
-Chair Flight is a community-driven aviation question bank built by students for
-students. It uses TanStack Start, React, Tailwind, Drizzle and Supabase, and is
-deployed to Vercel.
+Chair Flight is an aviation question bank for ATPL, PPL, Boeing 737 and Airbus
+A320 study. Students, instructors and pilots maintain the questions and their
+explanations.
 
 ## Question-bank progress
 
@@ -31,27 +31,24 @@ pie
 
 <!-- bank-progress:end -->
 
-A question counts as explained when at least one of its templates has a non-empty
-explanation. Templates are different ways of asking the same question.
+Each template is a way of asking the same question. A question counts as
+explained once any of its templates has an explanation.
 
-The build refreshes this report from the compiled banks. Commit the updated
-README alongside content changes. Run `pnpm progress` to refresh it independently.
-History records one snapshot per UTC day when the totals change.
+[GitHub Actions](.github/workflows/progress.yml) checks the banks daily at
+06:17 UTC and opens or updates a progress PR when the figures change.
+Run `pnpm progress:check` to compare the README with the banks, or
+`pnpm progress` to update it locally.
 
-## Help explain a question
+## Contribute an explanation
 
-Students, instructors and pilots are welcome to contribute. A first pull request
-can be as small as one explanation that helps another student understand an answer.
+Pick a bank you know and look for `explanation: ""` in its question files.
+Explain why the answer is correct and cite a source the reviewer can check.
+One question is enough for a pull request. Include its ID in the description.
+[Content guide](content/AGENTS.md)
 
-1. Pick a bank you know from the table above. Read the [content guide](content/AGENTS.md) and the guide in that bank’s folder.
-2. Find a template with an empty explanation in its questions YAML. Explain the reasoning in your own words and include a reference so a reviewer can check it.
-3. Run `pnpm progress` and open a pull request with the question ID, the YAML change and the refreshed README.
+## Run locally
 
-## Develop locally
-
-Use Node.js 26.x, pnpm 12.9.1 and a running Docker installation for local Supabase.
-From the repository root, run the following commands. The development and migration
-scripts load the checked-in local settings from `.env.local`.
+Install Node.js 26.x and pnpm 12.9.1. Start Docker, then run:
 
 ```sh
 pnpm install --frozen-lockfile
@@ -60,18 +57,15 @@ pnpm supabase:migrate
 pnpm dev
 ```
 
-Question-bank files are compiled from the YAML in `content/` when the dev server
-starts and during production builds.
+The dev server compiles question-bank YAML from `content/` on startup.
+Development and migrations use `.env.local`.
 
 ## Check a change
-
-To run the same checks as the [PR workflow](.github/workflows/ci.yml), use the
-following commands. The build runs Biome and TypeScript before Vite. The final
-command checks the generated HTML.
 
 ```sh
 pnpm build
 node src/tools/check-static-build.ts
 ```
 
-Run `pnpm run preview` to inspect the build locally.
+The build checks formatting and types. The second command verifies the generated
+public pages. Run `pnpm run preview` to view the build.
