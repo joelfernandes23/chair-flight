@@ -3,33 +3,66 @@
 Chair Flight is a community driven aviation question bank built by students for
 students.
 
-Chair Flight is built with TanStack Start, React, Tailwind, Drizzle
-and Supabase, and deployed to Vercel.
+## Question-bank progress
 
-## Develop
+<!-- bank-progress:start -->
+
+| Bank  | Questions | Templates | Template explanations | Annexes | Questions explained |
+| ----- | --------- | --------- | --------------------- | ------- | ------------------- |
+| ATPL  | 6,639     | 8,505     | 1,856                 | 421     | 23.8%               |
+| PPL   | 686       | 872       | 64                    | 52      | 7%                  |
+| 737   | 424       | 458       | 451                   | 30      | 98.3%               |
+| A320  | 847       | 847       | 647                   | 0       | 76.4%               |
+| Total | 8,596     | 10,682    | 3,018                 | 503     | 31.3%               |
+
+```mermaid
+pie
+    title Question explanation coverage
+    "With an explanation" : 2689
+    "Awaiting an explanation" : 5907
+```
+
+### Progress history
+
+- 2026-12-02 · 8,596 questions · 2,689 explained · 10,682 templates · 3,018 template explanations · 503 annexes
+
+<!-- bank-progress:end -->
+
+Each template is a way of asking the same question. A question counts as
+explained once any of its templates has an explanation.
+
+[GitHub Actions](.github/workflows/progress.yml) checks the banks daily at
+06:17 UTC and opens or updates a progress PR when the figures change.
+Run `pnpm progress:check` to compare the README with the banks, or
+`pnpm progress` to update it locally.
+
+## Contribute an explanation
+
+Pick a bank you know and look for `explanation: ""` in its question files.
+Explain why the answer is correct and cite a source the reviewer can check.
+One question is enough for a pull request. Include its ID in the description.
+[Content guide](content/AGENTS.md)
+
+## Run locally
+
+Install Node.js 26.x and pnpm 12.9.1. Start Docker, then run:
 
 ```sh
-pnpm install
-cp .env.example .env
-
-## Create and run local environment
+pnpm install --frozen-lockfile
 pnpm supabase:start
 pnpm supabase:migrate
-pnpm supabase:push-content
 pnpm dev
-
-# Check your work
-pnpm format
-pnpm lint
-pnpm check
-
-# Scripts run against the local database (.env.local) by default.
-# Add --prod to target the remote one (.env) instead.
-pnpm dev --prod
-pnpm supabase:migrate --prod
-pnpm supabase:push-content --prod
-
-# Build and preview target .env
-pnpm build
-pnpm run preview
 ```
+
+The dev server compiles question-bank YAML from `content/` on startup.
+Development and migrations use `.env.local`.
+
+## Check a change
+
+```sh
+pnpm build
+node src/tools/check-static-build.ts
+```
+
+The build checks formatting and types. The second command verifies the generated
+public pages. Run `pnpm run preview` to view the build.
