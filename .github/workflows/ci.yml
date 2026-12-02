@@ -25,4 +25,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - name: Check README progress is current
+        run: git diff --exit-code -- README.md
       - run: node src/tools/check-static-build.ts
